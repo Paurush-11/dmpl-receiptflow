@@ -1,0 +1,19 @@
+# Dependencies
+node_modules/
+
+# Build output
+.next/
+dist/
+.expo/
+
+# Runtime data (SQLite DB + uploaded receipts — never commit)
+receiptflow/data/
+
+# Env
+.env
+.env*.local
+
+# Misc
+.DS_Store
+*.tsbuildinfo
+*.log

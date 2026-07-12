@@ -1,0 +1,24 @@
+# Fly.io config for the ReceiptFlow backend.
+# Deploy:  fly launch --no-deploy   (accept this file)
+#          fly volumes create receiptflow_data --size 1
+#          fly deploy
+app = "receiptflow"
+primary_region = "sin"
+
+[build]
+  dockerfile = "Dockerfile"
+
+[env]
+  DATA_DIR = "/data"
+  PORT = "3100"
+
+[http_service]
+  internal_port = 3100
+  force_https = true
+  auto_stop_machines = "stop"
+  auto_start_machines = true
+  min_machines_running = 0
+
+[[mounts]]
+  source = "receiptflow_data"
+  destination = "/data"
