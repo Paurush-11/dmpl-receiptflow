@@ -46,13 +46,22 @@ curl https://YOUR_URL/api/users     # should return the three seeded users as JS
 Seeded on first boot. Log in with username + password, or use the one-tap demo
 buttons on the login screen for the demo accounts.
 
-| Username | Password    | Role       | Notes                    |
-| -------- | ----------- | ---------- | ------------------------ |
-| `admin`  | `admin1234` | admin      | Creates/manages users    |
-| `asha`   | `demo1234`  | agent      | Demo (one-tap available) |
-| `rohan`  | `demo1234`  | approver   | Demo (one-tap available) |
-| `priya`  | `demo1234`  | accountant | Demo (one-tap available) |
+| Username | Password                | Role       | Notes                    |
+| -------- | ----------------------- | ---------- | ------------------------ |
+| `admin`  | `$ADMIN_PASSWORD`       | admin      | Creates/manages users    |
+| `asha`   | `$DEMO_PASSWORD`        | agent      | Demo (one-tap available) |
+| `rohan`  | `$DEMO_PASSWORD`        | approver   | Demo (one-tap available) |
+| `priya`  | `$DEMO_PASSWORD`        | accountant | Demo (one-tap available) |
 
-New accounts are created by the admin (Users page). **Change the admin password
-before any real deployment** — edit `ADMIN_PASSWORD` in `src/lib/db.ts`, or sign
-in and create a fresh admin. Delete the volume/`data` dir to reset everything.
+**Set the admin password before first launch** — seeding runs once, so set
+`ADMIN_PASSWORD` (and optionally `DEMO_PASSWORD`) in the environment before the
+server boots:
+
+```bash
+ADMIN_PASSWORD='a-strong-password' DEMO_PASSWORD='demo1234' <your start command>
+```
+
+If unset, the fallbacks are `change-me` (admin) and `demo1234` (demo accounts) —
+fine for local demo, not for anything real. Accounts are created by the admin
+(Users page) or via 6-digit enrollment codes. Delete the volume / `data` dir to
+reset everything and re-seed.

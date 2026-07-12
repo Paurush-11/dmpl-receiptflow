@@ -135,14 +135,17 @@ function verifyPassword(password: string, stored: string | null | undefined): bo
 }
 
 // Seeded demo accounts (one-tap login) + a starter admin who creates real users.
-const DEMO_PASSWORD = "demo1234";
+// Passwords come from env vars so real deployments keep secrets out of source
+// control; the fallbacks are placeholders for local demo only. Seeding runs once
+// (first boot / after deleting data/), so set these before first launch.
+const DEMO_PASSWORD = process.env.DEMO_PASSWORD ?? "demo1234";
 const DEMO_ACCOUNTS: { name: string; role: Role; username: string }[] = [
   { name: "Asha Verma", role: "agent", username: "asha" },
   { name: "Rohan Mehta", role: "approver", username: "rohan" },
   { name: "Priya Iyer", role: "accountant", username: "priya" },
 ];
 const ADMIN_USERNAME = "admin";
-const ADMIN_PASSWORD = "admin1234";
+const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD ?? "change-me";
 
 function createDb(): Database.Database {
   fs.mkdirSync(uploadsDir, { recursive: true });

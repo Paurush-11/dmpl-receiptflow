@@ -28,12 +28,14 @@ backend.
 - **Login** is username + password. **Admins** create accounts (Users screen) or
   hand out a **6-digit enrollment code** tied to a role — whoever enters the code
   joins with that role.
-- Seeded demo accounts (one-tap on the login screen): `asha`/`demo1234` (agent),
-  `rohan`/`demo1234` (approver), `priya`/`demo1234` (accountant). Admin:
-  `admin`/`admin1234`.
+- Seeded demo accounts (one-tap on the login screen): `asha`, `rohan`, `priya`
+  (agent / approver / accountant), plus an `admin`. Their passwords are set by the
+  `DEMO_PASSWORD` and `ADMIN_PASSWORD` environment variables.
 
-> ⚠️ These are demo credentials. **Change `ADMIN_PASSWORD` (and the demo
-> passwords) in `receiptflow/src/lib/db.ts` before deploying anywhere real.**
+> ⚠️ **Set `ADMIN_PASSWORD` in the environment before first launch.** Seeding runs
+> once, so an unset admin password falls back to the placeholder `change-me` —
+> fine for local demo, never for a real deployment. Demo accounts fall back to
+> `demo1234`. See [`receiptflow/DEPLOY.md`](receiptflow/DEPLOY.md).
 
 ## Running it
 

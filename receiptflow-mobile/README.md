@@ -54,12 +54,13 @@ point at your production backend.
 Sign in with a username + password, or tap **Try a demo account** on the login
 screen for the one-tap demo users.
 
-| Username | Password    | Role       |
-| -------- | ----------- | ---------- |
-| `admin`  | `admin1234` | admin (manages users) |
-| `asha`   | `demo1234`  | agent      |
-| `rohan`  | `demo1234`  | approver   |
-| `priya`  | `demo1234`  | accountant |
+| Username | Password          | Role       |
+| -------- | ----------------- | ---------- |
+| `admin`  | `$ADMIN_PASSWORD` | admin (manages users) |
+| `asha`   | `$DEMO_PASSWORD`  | agent      |
+| `rohan`  | `$DEMO_PASSWORD`  | approver   |
+| `priya`  | `$DEMO_PASSWORD`  | accountant |
 
-New accounts are created by the admin from the **Users** screen; the admin then
-shares the username and temporary password with each person.
+Passwords are set by the backend's `ADMIN_PASSWORD` / `DEMO_PASSWORD` env vars
+(local fallbacks: `change-me` and `demo1234`). New accounts are created by the
+admin from the **Users** screen, or by handing out a 6-digit enrollment code.
